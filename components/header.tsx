@@ -27,7 +27,7 @@ export function Header() {
             <Link href="#services" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
               Услуги
             </Link>
-            <Link href="#cases" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+            <Link href="/cases" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
               Кейсы
             </Link>
             <Link href="#process" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -49,7 +49,7 @@ export function Header() {
               </button>
             )}
             <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground" asChild>
-              <a href="#cases">Смотреть кейсы</a>
+              <a href="/cases">Смотреть кейсы</a>
             </Button>
             <Button size="sm" className="bg-foreground text-background hover:bg-foreground/90" asChild>
               <a href="#contact">Обсудить проект</a>
@@ -70,7 +70,7 @@ export function Header() {
               <Link href="#services" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                 Услуги
               </Link>
-              <Link href="#cases" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+              <Link href="/cases" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                 Кейсы
               </Link>
               <Link href="#process" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
@@ -90,7 +90,7 @@ export function Header() {
                   </button>
                 )}
                 <Button variant="ghost" size="sm" className="justify-start text-muted-foreground" asChild>
-                  <a href="#cases" onClick={() => setMobileMenuOpen(false)}>
+                  <a href="/cases" onClick={() => setMobileMenuOpen(false)}>
                     Смотреть кейсы
                   </a>
                 </Button>

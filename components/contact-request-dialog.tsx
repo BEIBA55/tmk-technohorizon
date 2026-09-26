@@ -34,7 +34,7 @@ type FormState = {
 
 const empty: FormState = { name: "", company: "", phone: "", message: "" }
 
-export function ContactRequestDialog({ children }: { children: React.ReactNode }) {
+export function ContactRequestDialog({ children, inline = false, className }: { children?: React.ReactNode; inline?: boolean; className?: string }) {
   const [open, setOpen] = useState(false)
   const [values, setValues] = useState<FormState>(empty)
   const [submitting, setSubmitting] = useState(false)
@@ -99,6 +99,63 @@ export function ContactRequestDialog({ children }: { children: React.ReactNode }
     }
   }
 
+  const form = (
+    <form onSubmit={handleSubmit} className="grid gap-4 py-2">
+      <div className="grid gap-2">
+        <Label htmlFor="contact-name">Ваше имя</Label>
+        <Input
+          id="contact-name"
+          name="name"
+          autoComplete="name"
+          value={values.name}
+          onChange={set("name")}
+          placeholder="Иван Иванов"
+        />
+      </div>
+      <div className="grid gap-2">
+        <Label htmlFor="contact-company">Компания</Label>
+        <Input
+          id="contact-company"
+          name="company"
+          autoComplete="organization"
+          value={values.company}
+          onChange={set("company")}
+          placeholder="Название компании"
+        />
+      </div>
+      <div className="grid gap-2">
+        <Label htmlFor="contact-phone">Телефон / WhatsApp</Label>
+        <Input
+          id="contact-phone"
+          name="phone"
+          type="tel"
+          autoComplete="tel"
+          value={values.phone}
+          onChange={set("phone")}
+          placeholder="+7 …"
+        />
+      </div>
+      <div className="grid gap-2">
+        <Label htmlFor="contact-message">Кратко опишите задачу</Label>
+        <Textarea
+          id="contact-message"
+          name="message"
+          rows={4}
+          value={values.message}
+          onChange={set("message")}
+          placeholder="Продукт, интеграция, сроки, если есть — ссылка на ТЗ"
+        />
+      </div>
+      <DialogFooter className="pt-2 sm:justify-stretch">
+        <Button type="submit" className="w-full sm:w-auto" disabled={submitting}>
+          {submitting ? "Отправка…" : "Отправить заявку"}
+        </Button>
+      </DialogFooter>
+    </form>
+  )
+
+  if (inline) return <div className={className}><h2>Готовы обсудить проект?</h2>{form}</div>
+
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{children}</DialogTrigger>
@@ -109,58 +166,7 @@ export function ContactRequestDialog({ children }: { children: React.ReactNode }
             Заполните форму — ответим и предложим следующий шаг. Заявка уходит на {CONTACT_REQUEST_EMAIL}.
           </DialogDescription>
         </DialogHeader>
-        <form onSubmit={handleSubmit} className="grid gap-4 py-2">
-          <div className="grid gap-2">
-            <Label htmlFor="contact-name">Ваше имя</Label>
-            <Input
-              id="contact-name"
-              name="name"
-              autoComplete="name"
-              value={values.name}
-              onChange={set("name")}
-              placeholder="Иван Иванов"
-            />
-          </div>
-          <div className="grid gap-2">
-            <Label htmlFor="contact-company">Компания</Label>
-            <Input
-              id="contact-company"
-              name="company"
-              autoComplete="organization"
-              value={values.company}
-              onChange={set("company")}
-              placeholder="Название компании"
-            />
-          </div>
-          <div className="grid gap-2">
-            <Label htmlFor="contact-phone">Телефон / WhatsApp</Label>
-            <Input
-              id="contact-phone"
-              name="phone"
-              type="tel"
-              autoComplete="tel"
-              value={values.phone}
-              onChange={set("phone")}
-              placeholder="+7 …"
-            />
-          </div>
-          <div className="grid gap-2">
-            <Label htmlFor="contact-message">Кратко опишите задачу</Label>
-            <Textarea
-              id="contact-message"
-              name="message"
-              rows={4}
-              value={values.message}
-              onChange={set("message")}
-              placeholder="Продукт, интеграция, сроки, если есть — ссылка на ТЗ"
-            />
-          </div>
-          <DialogFooter className="pt-2 sm:justify-stretch">
-            <Button type="submit" className="w-full sm:w-auto" disabled={submitting}>
-              {submitting ? "Отправка…" : "Отправить заявку"}
-            </Button>
-          </DialogFooter>
-        </form>
+        {form}
       </DialogContent>
     </Dialog>
   )
